@@ -1,0 +1,49 @@
+
+
+📝 Lisans
+MIT License
+
+text
+
+## 🎯 Çalıştırma Komutları
+
+```bash
+# 1. Projeyi klonla ve dizine gir
+git clone <repo-url>
+cd aura-ai-agent
+
+# 2. Sanal environment oluştur
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# veya
+venv\Scripts\activate  # Windows
+
+# 3. Gereksinimleri yükle
+pip install -r requirements.txt
+
+# 4. .env dosyasını oluştur ve düzenle
+cp .env.example .env
+nano .env  # veya vim, code .env
+
+# 5. Redis'i başlat (Docker ile)
+docker run -d -p 6379:6379 --name aura-redis redis:alpine
+
+# 6. Uygulamayı çalıştır (development)
+python run.py --mode dev
+
+# 7. Test et
+curl http://localhost:8000/health
+
+# 8. Chat örneği
+curl -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Merhaba, stok durumunu görebilir miyim?"}'
+Bu sistem şu özellikleri sunar:
+
+✅ Akıllı niyet tespiti: Kullanıcının ne istediğini anlar
+✅ Çoklu API desteği: Karmaşık sorguları birden çok API ile çözer
+✅ Veri analizi: Sayısal verileri analiz edip yorumlar
+✅ Konuşma hafızası: Önceki konuşmaları hatırlar
+✅ Modüler mimari: Kolay genişletilebilir
+✅ Docker desteği: Kolay dağıtım
+✅ Production-ready: FastAPI, Redis, async/await
